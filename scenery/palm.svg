@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 334">
+<defs>
+<style>@media (max-width: 390px) { #birds { display:none } }</style>
+  <linearGradient id="green" x2=".7" y2="1">
+    <stop stop-color="#08523d"/><stop offset="1" stop-color="#189869"/>
+  </linearGradient>
+  <linearGradient id="lime" x2=".3" y2="1">
+    <stop stop-color="#238d4b"/><stop offset="1" stop-color="#a7d741"/>
+  </linearGradient>
+  <g id="petal">
+    <path fill="url(#lime)" d="M0 0Q53 0 44 48 8 41 0 0"/>
+    <path fill="#077343" d="M0 0Q53 0 44 48 35 19 0 0" opacity=".4"/>
+  </g>
+  <g id="pair">
+    <use href="#petal" transform="rotate(-15)"/>
+    <use href="#petal" transform="translate(0 11) scale(-.84 .86)"/>
+  </g>
+  <g id="spear">
+    <path fill="url(#lime)" d="M0 0Q116 3 158 113 68 116 0 0"/>
+    <path fill="#268747" d="M0 0Q116 3 158 113 107 41 0 0" opacity=".66"/>
+    <path fill="#166b41" d="M0 0Q91 25 137 90 77 30 0 6"/>
+  </g>
+  <g id="palm">
+    <path fill="url(#green)" d="M-5 0Q104-24 158 28L145 30Q203 37 223 82L195 80Q254 96 263 168 229 152 200 139L194 117 192 137Q145 125 124 96L119 79 119 96Q48 73-5 0"/>
+    <path fill="#6ec85d" opacity=".3" d="M-5 0Q104-24 158 28L145 30Q203 37 223 82L195 80Q254 96 263 168 166 40-5 0"/>
+    <path fill="#075844" d="M0 0Q147 32 241 144 131 40 0 7"/>
+  </g>
+</defs>
+<!-- Cloud and distant birds -->
+<path fill="#fffbe3" d="M-3 263C17 231 44 258 58 248Q70 204 109 222C132 149 213 182 201 232Q237 221 245 251C301 252 314 264 275 265H-3Z"/>
+<path fill="#fffbe3" d="M271 289Q296 282 339 285C385 291 334 294 271 289"/>
+<g id="birds" transform="translate(-14 26) scale(.9)" fill="#bc894b" opacity=".66">
+  <path d="M295 214Q310 208 322 222 333 199 355 202 335 208 326 228Q324 234 319 228 308 217 295 214"/>
+  <path d="M365 172Q378 167 391 178 398 165 412 167 397 174 394 183Q390 188 387 183 376 174 365 172"/>
+  <path d="M267 168Q277 164 286 172 289 162 302 161 292 166 289 177Q287 181 283 177Z"/>
+</g>
+<!-- Suspended stems -->
+<path fill="none" stroke="#53894a" stroke-width="5" d="M39-12Q107 133 243-14M168-19C209 19 156 113 201 159M-6 241C109 181 42 112 101-13"/>
+<use href="#pair" transform="translate(178 77) scale(.64)"/>
+<use href="#pair" transform="translate(181 119) rotate(-22) scale(.49)"/>
+<use href="#petal" transform="translate(198 154) rotate(15) scale(.45)"/>
+<use href="#pair" transform="translate(66 151) rotate(10) scale(.8)"/>
+<use href="#pair" transform="translate(42 194) rotate(27) scale(.6)"/>
+<use href="#petal" transform="translate(7 231) rotate(20) scale(.8)"/>
+<!-- Tree canopy -->
+<use href="#spear" transform="translate(207 -65) rotate(-16) scale(1.42)"/>
+<use href="#spear" transform="translate(129 -57) rotate(3) scale(1.16)"/>
+<use href="#palm" transform="translate(85 -89) rotate(-4)"/>
+<use href="#palm" transform="translate(38 -43) rotate(13) scale(.85)"/>
+<use href="#spear" transform="translate(14 -56) rotate(27) scale(1.31)"/>
+<use href="#palm" transform="translate(-41 -65) rotate(37) scale(1.04)"/>
+<use href="#spear" transform="translate(-38 9) rotate(57) scale(.95)"/>
+<use href="#palm" transform="translate(-52 -39) rotate(-19) scale(1.08)"/>
+</svg>

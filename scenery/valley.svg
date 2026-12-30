@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="ridge" x2="0" y2="1">
+    <stop stop-color="#dfe5a0"/><stop offset=".72" stop-color="#fff1c7"/>
+  </linearGradient>
+  <linearGradient id="hills" x2="0" y2="1">
+    <stop stop-color="#a9d89a"/><stop offset="1" stop-color="#f6f3ba"/>
+  </linearGradient>
+  <linearGradient id="floor" x2="0" y2="1">
+    <stop stop-color="#80c696"/><stop offset=".85" stop-color="#d3e89f"/><stop offset="1" stop-color="#a9da88"/>
+  </linearGradient>
+  <path id="palm" d="M0 0Q-3-73-29-96-52-76-47-48-72-76-41-107-74-104-94-74-99-110-56-117L-69-121Q-46-126-38-120-53-135-96-130-61-164-31-126-23-157 19-160-10-145-17-121 17-145 46-107 15-123-1-111 19-110 27-79 6-98-20-99 9-48 17 0Z"/>
+  <g id="bush">
+    <path d="M0 0Q-35-14-29-48-13-43-8-26-31-95 2-99 20-98 9-43 31-79 45-63 56-43 0 0M5-25Q35-39 42-20L23 0Z"/>
+  </g>
+</defs>
+<path fill="url(#ridge)" d="M0 310Q119 250 223 438C315 446 280 334 346 342 408 338 414 472 515 480Q575 462 619 502L882 538 1042 484Q1146 457 1206 394T1340 409C1479 400 1466 169 1600 271V900H0Z"/>
+<g fill="#c2de91">
+  <use href="#palm" transform="translate(277 556) scale(.89)"/>
+  <use href="#palm" transform="translate(320 568) scale(-.58 .58)"/>
+  <use href="#palm" transform="translate(1407 506) scale(.94)"/>
+  <use href="#palm" transform="translate(1442 531) scale(-.72 .72)"/>
+</g>
+<path fill="url(#hills)" d="M0 400C185 315 261 545 405 556Q460 561 517 615C994 590 955 654 1264 526Q1404 392 1473 444L1600 377V900H0Z"/>
+<g fill="#94ce8c">
+  <use href="#palm" transform="translate(409 712) scale(1.3)"/>
+  <use href="#palm" transform="translate(447 683) scale(-.8 .8)"/>
+  <use href="#palm" transform="translate(1238 697) scale(-1.12 1.12)"/>
+  <use href="#palm" transform="translate(1206 709) scale(.8)"/>
+</g>
+<path fill="url(#floor)" d="M0 472Q174 454 290 613C450 583 478 690 579 716Q811 760 1020 716C1124 689 1127 601 1318 604Q1472 440 1600 525V900H0Z"/>
+<g fill="#87c97a">
+  <use href="#bush" transform="translate(475 819) scale(1.7)"/>
+  <use href="#bush" transform="translate(541 879) scale(1.3)"/>
+  <use href="#bush" transform="translate(1121 843) scale(-2 2)"/>
+  <use href="#bush" transform="translate(1050 878)"/>
+</g>
+<path fill="#7ac57b" d="M0 575Q351 592 531 836L711 900H0ZM1600 551Q1274 570 1119 799L866 900H1600Z"/>
+<path fill="#4fa962" d="M0 678Q418 700 585 888L631 900H0ZM1600 671Q1298 673 1170 854L1048 900H1600Z"/>
+</svg>

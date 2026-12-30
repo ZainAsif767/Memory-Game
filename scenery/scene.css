@@ -1,0 +1,83 @@
+.scenery {
+  --lane: var(--board-width, 61svh);
+  --bank: clamp(16svh, (100vw - var(--lane)) * .57, 57svh);
+  --valley: 100% 100%;
+  --canopy: min(39vw, 66svh, (100vw - var(--board-width, 61svh)) * .64);
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    url(tiger.svg) left bottom / var(--bank) auto no-repeat,
+    url(toucan.svg) right bottom / var(--bank) auto no-repeat,
+    url(valley.svg) center bottom / var(--valley) no-repeat,
+    radial-gradient(ellipse at 50% 41%, #fff9da 8%, #fff1c7 56%, #ffdd96);
+}
+
+.scenery::before,
+.scenery::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.scenery::before {
+  transform-origin: 50% 0;
+  background:
+    url(palm.svg) left top / var(--canopy) auto no-repeat,
+    url(vine.svg) right top / var(--canopy) auto no-repeat;
+}
+
+.scenery::after {
+  background: url(grain.svg);
+  opacity: .54;
+}
+
+body:has(.board[data-mode="Expert"]) .scenery {
+  --lane: var(--expert-width);
+}
+
+/* On portrait screens the animals share the row below the board. */
+@media (max-aspect-ratio: 1/1) {
+  .scenery {
+    --bank: min(35vw, 18svh);
+    --canopy: min(43vw, 29svh);
+    --valley: 112% min(88vw, 96svh);
+    background-position: left bottom -1.8svh, right bottom -4svh, center bottom, center;
+  }
+}
+
+@media (max-width: 540px) {
+  .scenery {
+    --bank: min(35vw, 16svh);
+    --canopy: 46vw;
+    --valley: 110% 116vw;
+    background-position: left bottom -1.2svh, right -2vw bottom -3.8svh, center bottom, center;
+  }
+}
+
+@media (max-height: 700px) and (max-aspect-ratio: 1/1) {
+  .scenery {
+    --bank: 13svh;
+    background-position: left bottom -1svh, right bottom -2.6svh, center bottom, center;
+  }
+}
+
+@media (max-height: 550px) and (min-width: 640px) {
+  .scenery {
+    --bank: clamp(11vw, 30vw - 133px, 36svh);
+    background-size: var(--bank) auto, 0 0, var(--valley), auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scenery::before {
+    animation: jungle-breeze 8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes jungle-breeze {
+  from { transform: skewX(-1deg) scaleX(1.02); }
+  to { transform: skewX(1deg) scaleX(1.02); }
+}

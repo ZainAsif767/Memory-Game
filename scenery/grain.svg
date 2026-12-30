@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="156">
+<filter id="paper">
+  <feTurbulence type="fractalNoise" baseFrequency=".69" numOctaves="3" stitchTiles="stitch"/>
+  <feColorMatrix type="saturate" values="0"/>
+  <feComponentTransfer>
+    <feFuncA type="linear" slope=".19"/>
+  </feComponentTransfer>
+</filter>
+<rect width="100%" height="100%" filter="url(#paper)"/>
+</svg>
