@@ -23,6 +23,27 @@
   <link rel="stylesheet" href="scenery/scene.css">
   <link rel="stylesheet" href="hero.css">
   <link rel="stylesheet" href="panel.css">
+  <noscript>
+    <style>
+      .skip, .controls, .stats, #board, #new-game { display: none; }
+      .game {
+        display: flex;
+        gap: clamp(1.5rem, 4svh, 3rem);
+        padding: 1.5rem 0;
+      }
+      .game h1 { align-self: center; }
+      .game noscript {
+        width: min(88vw, 23rem);
+        padding: 1.2em 1.5em;
+        border-radius: 1.3em;
+        background: var(--cream);
+        box-shadow: 0 4px #e2c488, var(--lift);
+        font-size: clamp(1rem, 2.3svh, 1.25rem);
+        text-align: center;
+        text-wrap: balance;
+      }
+    </style>
+  </noscript>
 </head>
 
 <body>
