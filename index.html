@@ -2,33 +2,133 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Memory Game</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wild Pairs — Animal Memory Game by Zain Asif</title>
+  <meta name="description" content="Flip the paw prints and find matching animals in Wild Pairs. Choose 6, 8 or 12 pairs and see how few moves it takes to find them all.">
+  <meta name="author" content="Zain Asif">
+  <meta name="theme-color" content="#fff1c7">
+  <link rel="canonical" href="https://memory-game-99.netlify.app/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://memory-game-99.netlify.app/">
+  <meta property="og:title" content="Wild Pairs — Animal Memory Game">
+  <meta property="og:description" content="Who’s hiding under the paw prints? Flip two tiles at a time and find every animal pair.">
+  <meta property="og:image" content="https://memory-game-99.netlify.app/social.png">
+  <meta property="og:image:alt" content="The Wild Pairs game board with paw print tiles in a jungle clearing.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" href="fonts/lilita-one-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="fonts/nunito-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="scenery/scene.css">
+  <link rel="stylesheet" href="hero.css">
+  <link rel="stylesheet" href="panel.css">
 </head>
 
 <body>
-    <div class="wrapper">
-        <div class="stats-container">
-            <div id="moves-count"></div>
-            <div id="time"></div>
-        </div>
-        <div class="game-container"></div>
-        <button id="stop" class="hide">Stop Game</button>
-    </div>
-    <div class="controls-container">
-        <p id="result"></p>
-        <button id="start"><span>Start Game</span></button>
-    </div>
-    <!-- Script -->
-    <script src="app.js"></script>
-</body>
+  <a class="skip" href="#board">Skip to game board</a>
+  <div class="scenery" aria-hidden="true"></div>
+  <header class="controls">
+    <button type="button" id="scores" class="button">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <g fill="#ffce58" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+          <path fill="none" d="M9 7H3q0 10 10 10m10-10h6q0 10-10 10"/>
+          <path d="M14 17h4v8h-4zM8 4h16q0 16-8 16T8 4Z"/>
+          <path fill="#e58e3a" d="M10 24h12l1 4H9Z"/>
+        </g>
+        <path fill="#fff6c4" d="m16 7 1.4 2.5 2.7.5-2 2 .4 2.8-2.5-1.3-2.5 1.3.4-2.8-2-2 2.7-.5Z"/>
+      </svg>
+      Best scores
+    </button>
+    <button type="button" id="sound" class="button button-icon" aria-label="Sound" aria-pressed="false">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path fill="currentColor" d="M4 11h5l6-5q2-1 2 1v18q0 2-2 1l-6-5H4q-2 0-2-2v-6q0-2 2-2Z"/>
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <path class="sound-off" d="m22 13 6 6m0-6-6 6"/>
+          <path class="sound-on" d="M21 12q4 4 0 8m4-13q9 9 0 18"/>
+        </g>
+      </svg>
+    </button>
+    <button type="button" id="help" class="button button-icon" aria-label="How to play">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" d="M9 10c1-7 14-8 14 0 0 6-7 4-7 10"/>
+        <circle cx="16" cy="26.5" r="2.5" fill="currentColor"/>
+      </svg>
+    </button>
+  </header>
 
-</body>
+  <main class="game">
+    <h1><span>Wild</span> <span>Pairs</span>
+      <svg class="sprout" aria-hidden="true" viewBox="0 0 76 64">
+        <g stroke="var(--cream)" stroke-width="9" stroke-linejoin="round">
+          <path fill="#52a647" d="M23 57Q27 25 7 5 0 36 23 57Z"/>
+          <path fill="#348658" d="M24 56Q31 14 69 18 57 52 24 56Z"/>
+        </g>
+        <path fill="#52a647" d="M23 57Q27 25 7 5 0 36 23 57Z"/>
+        <path fill="#21674c" d="M24 56Q31 14 69 18 57 52 24 56Z"/>
+        <path fill="#69b64c" d="M24 56Q31 14 69 18 48 22 24 56Z"/>
+      </svg>
+    </h1>
 
+    <noscript>Turn on JavaScript to flip tiles and play Wild Pairs.</noscript>
+    <dl class="stats">
+      <div>
+        <dt>
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <g stroke="currentColor" stroke-linecap="round" stroke-width="2.5">
+              <path d="M20 4v7m-4-7h8m6 10 4-4"/>
+              <circle cx="20" cy="22" r="14" fill="#ff8965"/>
+              <circle cx="20" cy="22" r="10.5" fill="var(--cream)" stroke="none"/>
+              <path d="M20 15v7l5 3" fill="none"/>
+            </g>
+          </svg>
+          Time
+        </dt>
+        <dd id="time">00:00</dd>
+      </div>
+      <div>
+        <dt>
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path fill="#81d2ab" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5" d="M6 9h17V5l11 8-11 8v-4H6Z"/>
+            <path fill="#51b5a0" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5" d="M34 31H17v4L6 27l11-8v4h17Z"/>
+          </svg>
+          Moves
+        </dt>
+        <dd id="moves">0</dd>
+      </div>
+      <div>
+        <dt>
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="2.5">
+              <rect x="5" y="7" width="19" height="25" rx="4" fill="#ff946d" transform="rotate(-15 15 20)"/>
+              <g transform="rotate(12 25 22)">
+                <rect x="15" y="9" width="19" height="25" rx="4" fill="#ffd368"/>
+                <path fill="none" stroke-linecap="round" stroke-linejoin="round" d="m20 21 3 4 6-7"/>
+              </g>
+            </g>
+          </svg>
+          Pairs
+        </dt>
+        <dd id="pairs">0/8</dd>
+      </div>
+    </dl>
+    <div class="board" id="board" role="group" tabindex="-1" aria-label="Animal memory game"></div>
+    <button type="button" id="new-game" class="button button-primary">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6 13a10.5 10.5 0 1 1 .3 7M5 6v8h8" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      New game
+    </button>
+    <p class="sr-only" id="announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+  </main>
+
+  <dialog id="panel" aria-labelledby="panel-title"></dialog>
+  <template id="tile">
+    <button class="tile" type="button">
+      <span class="tile-back"></span>
+      <span class="tile-face"><img alt=""></span>
+    </button>
+  </template>
+  <script type="module" src="app.js"></script>
+</body>
 </html>

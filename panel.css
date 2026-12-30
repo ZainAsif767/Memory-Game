@@ -1,0 +1,53 @@
+#panel {
+  width: min(25rem, 100% - 2rem);
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: none;
+  border-radius: 1.75rem;
+  color: var(--ink);
+  background: var(--cream);
+  box-shadow: 0 6px #dbbf86, 0 18px 50px #123d3566;
+}
+#panel::backdrop { background: #082e27a3; }
+#panel[open] { animation: reveal-panel 180ms var(--spring); }
+@keyframes reveal-panel {
+  from { opacity: 0; transform: translateY(.6rem) scale(.98); }
+}
+
+#panel form {
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1.25rem, 6vw, 2rem);
+}
+#panel h2 {
+  align-self: center;
+  padding-right: 2.8rem;
+  font-size: clamp(1.8rem, 7vw, 2.15rem);
+}
+#panel .dismiss {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  --size: 44px;
+  --surface: var(--sky);
+}
+#panel .button:not(.dismiss) { font-size: 1.125rem; }
+#panel .choice { justify-content: space-between; }
+#panel .choice span { font-size: 1rem; font-weight: 700; }
+#panel ol, #panel dl, #panel dd { margin: 0; padding: 0; }
+#panel li {
+  margin-left: 1.4rem;
+  padding-left: .35rem;
+}
+#panel li + li { margin-top: .75rem; }
+#panel li::marker { color: var(--teal); font-weight: 900; }
+#panel strong { font: 400 1.7rem/1.2 var(--display); }
+#panel dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .4rem;
+  padding: .8rem 0;
+  border-bottom: 2px solid #dfddbd;
+}
+#panel dt { font-weight: 900; }

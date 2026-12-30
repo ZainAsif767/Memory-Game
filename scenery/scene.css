@@ -1,8 +1,8 @@
 .scenery {
   --lane: var(--board-width, 61svh);
-  --bank: clamp(16svh, (100vw - var(--lane)) * .57, 57svh);
+  --bank: clamp(10.5svh, (100vw - var(--lane)) * .57, 57svh);
   --valley: 100% 100%;
-  --canopy: min(39vw, 66svh, (100vw - var(--board-width, 61svh)) * .64);
+  --canopy: min(39vw, var(--crown, 66svh), (100vw - var(--board-width, 61svh)) * .64);
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -36,6 +36,7 @@
 
 body:has(.board[data-mode="Expert"]) .scenery {
   --lane: var(--expert-width);
+  --crown: 51svh;
 }
 
 /* On portrait screens the animals share the row below the board. */
