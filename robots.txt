@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://memory-game-99.netlify.app/sitemap.xml

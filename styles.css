@@ -1,173 +1,228 @@
-* {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+@font-face {
+  font-family: "Lilita One";
+  src: url("./fonts/lilita-one-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
 }
+
+@font-face {
+  font-family: Nunito;
+  src: url("./fonts/nunito-latin.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+:root {
+  --ink: #123d35;
+  --sky: #fff1c7;
+  --mint: #91d4ac;
+  --teal: #126659;
+  --cream: #fff9e6;
+  --mango: #ffb536;
+  --display: "Lilita One", system-ui, sans-serif;
+  --body: Nunito, system-ui, sans-serif;
+  --lift: 0 6px 10px #53351326, 0 9px 18px #53351310;
+  --spring: cubic-bezier(.24, 1.6, .42, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
-    background-color: #EAE7B1;
+  margin: 0;
+  color: var(--ink);
+  background: var(--sky);
+  font: 700 1rem/1.45 var(--body);
+  font-variant-numeric: tabular-nums;
 }
 
-.wrapper {
-    box-sizing: content-box;
-    width: 26.87em;
-    padding: 2.5em 3em;
-    background-color: #A6BB8D;
-    position: absolute;
-    transform: translate(-50%, -50%);
-    left: 50%;
-    top: 50%;
-    border-radius: 0.6em;
-    box-shadow: 0 0.9em 2.8em rgba(86, 66, 0, 0.2);
-}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font: 400 2rem/1.05 var(--display); }
 
-.game-container {
-    position: relative;
-    width: 100%;
-    display: grid;
-    gap: 0.6em;
-}
+[hidden] { display: none !important; }
 
-.stats-container {
-    text-align: right;
-    margin-bottom: 1.2em;
-}
-
-.stats-container span {
-    font-weight: 600;
-}
-
-.card-container {
-    position: relative;
-    width: 6.25em;
-    height: 6.25em;
-    cursor: pointer;
-}
-
-.card-before,
-.card-after {
-    position: absolute;
-    border-radius: 5px;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 4px solid #000000;
-    transition: transform 0.7s ease-out;
-    backface-visibility: hidden;
-}
-
-.card-before {
-    background-color: #61876E;
-    font-size: 2.8em;
-    font-weight: 600;
-}
-
-.card-after {
-    background-color: #ffffff;
-    transform: rotateY(180deg);
-}
-
-.card-container.flipped .card-before {
-    transform: rotateY(180deg);
-}
-
-.card-container.flipped .card-after {
-    transform: rotateY(0deg);
-}
-
-.controls-container {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    width: 100%;
-    height: 100%;
-    background-color: #3C6255;
-    top: 0;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 button {
-    border: none;
-    border-radius: 12px;
-    padding: 20px 35px;
-    cursor: pointer;
-    text-align: center;
-    transition: all 0.3s;
-    margin: 5px;
-
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-button span {
-    display: inline-block;
-    position: relative;
-    transition: 0.3s;
-    cursor: pointer;
+button:is(:disabled, [aria-disabled="true"]) { cursor: default; }
 
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--cream);
 }
 
-button span:after {
-    content: '\00bb';
-    position: absolute;
-    opacity: 0;
-    top: 0;
-    right: -20px;
-    transition: 0.3s;
-
+.button {
+  --surface: var(--cream);
+  --edge: #dbbf86;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5em;
+  padding: .65em 1.1em;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: 1em;
+  font-weight: 800;
+  line-height: 1.15;
+  box-shadow: inset 0 2px #ffffff66, 0 4px var(--edge), var(--lift);
+  transition: transform 180ms var(--spring);
 }
 
-button:hover {
-    background-color: #A6BB8D;
-    color: black;
-
+.button-primary {
+  --surface: var(--mango);
+  --edge: #d77d19;
+  font-weight: 900;
 }
 
-button:hover span {
-    padding-right: 20px;
+.button-icon {
+  width: var(--size, 48px);
+  height: var(--size, 48px);
+  padding: 0;
+  border-radius: 50%;
 }
 
-button:hover span:after {
-    opacity: 1;
-    right: 0;
+.button:focus-visible {
+  box-shadow: 0 0 0 3px var(--cream), var(--lift);
 }
 
-#stop {
-    font-size: 1.1em;
-    display: block;
-    margin: 1.1em auto 0 auto;
-    background-color: #000000;
-    color: #ffffff;
+/* The button remains square while the two printed sides turn. */
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr));
+  width: 100%;
+  gap: var(--gap, clamp(7px, 1.4vmin, 15px));
+  container-type: inline-size;
 }
 
-.controls-container button {
-    font-size: 1.3em;
-    box-shadow: 0 0.6em 2em rgba(86, 66, 0, 0.2);
+.tile {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 15%;
+  perspective: 110cqi;
+  transition: transform 190ms var(--spring);
 }
 
-.hide {
-    display: none;
+.tile-back, .tile-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  pointer-events: none;
+  backface-visibility: hidden;
+  transition: transform 280ms cubic-bezier(.32, .05, .19, 1);
+  box-shadow:
+    inset 0 2px #ffffff26,
+    0 clamp(3px, .85cqi, 5px) var(--edge),
+    0 1.4cqi 1.3cqi #573a1926,
+    0 1.8cqi 3cqi #573a1910;
 }
 
-#result {
-    text-align: center;
+.tile-back {
+  --edge: #09463e;
+  background:
+    url("./tiles/grain.svg"),
+    url("./tiles/print.svg") center / 100% 100% no-repeat,
+    linear-gradient(145deg, #177362, var(--teal) 55%, #105b51);
+  transform: rotateY(0deg);
 }
 
-#result h2 {
-    font-size: 2.5em;
+.tile-face {
+  --edge: #d7b883;
+  background: url("./tiles/grain.svg") var(--cream);
+  transform: rotateY(180deg);
 }
 
-#result h4 {
-    font-size: 1.8em;
-    margin: 0.6em 0 1em 0;
+.tile-face img {
+  position: absolute;
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
 }
 
-img {
-    width: 70px;
-    height: 70px;
-
+/* Only the original crocodile has no outline against the mint card. */
+.tile-face img[src$="crocodile.png"] {
+  --line: clamp(1px, .24cqi, 2px);
+  filter:
+    drop-shadow(var(--line) 0 var(--ink))
+    drop-shadow(calc(-1 * var(--line)) 0 var(--ink))
+    drop-shadow(0 var(--line) var(--ink))
+    drop-shadow(0 calc(-1 * var(--line)) var(--ink));
 }
 
-/* @media (min-width: 320px) and (max-width: 999px)  */
+.tile:is(.is-open, .is-matched) .tile-back { transform: rotateY(-180deg); }
+.tile:is(.is-open, .is-matched) .tile-face { transform: rotateY(0deg); }
+
+.tile.is-matched {
+  cursor: default;
+  animation: settle 340ms 160ms ease-out;
+}
+
+.is-matched .tile-face {
+  --edge: #67a984;
+  background-color: #e4f5cc;
+}
+
+.is-matched .tile-face::after {
+  content: "";
+  position: absolute;
+  top: -2%;
+  right: -2%;
+  width: 27%;
+  aspect-ratio: 1;
+  background: url("./tiles/check.svg") center / contain no-repeat;
+  animation: stamp 220ms 220ms var(--spring) backwards;
+}
+
+@keyframes settle {
+  35% { transform: translateY(-5%) scale(1.04); }
+  74% { transform: translateY(1%) scale(.985); }
+}
+
+@keyframes stamp {
+  from { transform: scale(0) rotate(-24deg); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:enabled:hover,
+  .tile:enabled:not(.is-open, .is-matched, [aria-disabled="true"]):hover {
+    transform: translateY(-3px);
+  }
+}
+
+.button:enabled:active,
+.tile:enabled:not(.is-open, .is-matched, [aria-disabled="true"]):active {
+  transform: translateY(2px) scale(.98);
+  transition-duration: 65ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .tile, .button { transform: none !important; }
+}

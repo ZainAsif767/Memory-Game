@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520">
+<defs>
+  <linearGradient id="fur" x1=".5" y1="0" x2=".35" y2="1">
+    <stop stop-color="#ffbb3d"/><stop offset=".56" stop-color="#ff9326"/><stop offset="1" stop-color="#ee661f"/>
+  </linearGradient>
+  <linearGradient id="leaf" x2="0" y2="1">
+    <stop stop-color="#7bc352"/><stop offset="1" stop-color="#1b9058"/>
+  </linearGradient>
+  <linearGradient id="jade" x2=".3" y2="1">
+    <stop stop-color="#159572"/><stop offset="1" stop-color="#075346"/>
+  </linearGradient>
+  <g id="ear">
+    <path fill="#ff931f" d="M75 182C-3 185-20 78 22 65 70 50 112 92 101 131Z"/>
+    <path fill="#432d28" d="M70 166C14 163-10 84 30 80 67 76 93 112 92 140Z"/>
+    <path fill="#ff9070" d="M57 154C26 152 9 95 34 99 59 103 72 130 72 145Z"/>
+    <path fill="#ffcb69" d="M7 85C14 58 54 53 76 81 55 66 23 66 7 85"/>
+  </g>
+  <path id="face" d="M15 190C20 126 63 72 132 67Q116 53 119 51 145 50 159 62Q156 41 161 43 176 47 186 64Q191 51 204 51L202 69C268 78 306 135 309 206Q329 222 325 230L313 229Q332 249 327 258L310 254C303 305 242 328 172 328 94 328 37 309 18 262Q-4 270-4 264L8 239Q-14 247-10 238 1 214 15 203Z"/>
+  <clipPath id="mask"><use href="#face"/></clipPath>
+  <g id="eye">
+    <ellipse fill="#ffe3a4" cx="-3" cy="2" rx="23" ry="30"/>
+    <ellipse fill="#2f2321" rx="20" ry="27"/>
+    <path fill="#855029" d="M-16 8Q0 29 17 5C13 30-11 32-16 8"/>
+    <ellipse fill="#fffdf1" cx="6" cy="-10" rx="6.6" ry="7.8"/>
+    <circle fill="#ffe49e" r="3" cx="-8" cy="5"/>
+  </g>
+  <g id="foot">
+    <path fill="#d76026" d="M-43 2C-41-45 10-48 34-20 54 5 39 43 7 42-24 46-48 34-43 2"/>
+    <path fill="url(#fur)" d="M-44-7C-30-56 19-45 35-19Q45-5 38 13L-40 14Q-46 6-44-7"/>
+    <path fill="#fff5d8" d="M-44-1C-37-18-19-10-11-16-3-22 9-19 16-15 26-11 43-12 42 9 42 29 30 34 20 34 11 42-4 40-11 36-28 37-47 29-44-1Z"/>
+    <path fill="#e8b175" d="M-17 36Q-22 11-11 10-17 21-10 36ZM16 37Q25 19 18 10 30 11 21 35Z"/>
+  </g>
+  <g id="blade">
+    <path fill="url(#leaf)" d="M0 0Q-77-119 9-210C14-156 76-90 0 0"/>
+    <path fill="#c5da4e" opacity=".55" d="M0 0Q-16-135 9-210C-39-150-51-88 0 0"/>
+    <path fill="#32874a" d="M0 0Q-23-100 6-185-12-101 5-6Z"/>
+  </g>
+  <g id="frond">
+    <path fill="url(#jade)" d="M0 0Q-51-18-65-69L-30-62Q-78-88-76-128L-41-112Q-84-145-78-184L-44-161Q-82-202-69-224C-63-251-34-275-30-301Q9-268 23-210L-9-182Q25-196 26-191 41-160 32-135L5-119 38-123Q59-97 41-73L21-68 44-61Q54-31 0 0"/>
+    <path fill="#63c480" opacity=".36" d="M-30-301C-34-275-63-251-69-224Q-82-202-44-161L-78-184Q-84-145-41-112L-76-128Q-78-88-30-62L-65-69Q-51-18 0 0C-29-96-41-216-30-301"/>
+    <path fill="#084e41" d="M-31-265Q-40-141-3 5L4 3Q-30-118-31-265"/>
+  </g>
+  <g id="bloom">
+    <path fill="#fc6850" d="M0 0C-66-31-27-70-5-22 19-72 58-40 21-11 78-12 57 35 16 13 45 58-11 59-8 18-45 56-69 2 0 0"/>
+    <path fill="#e14336" d="M-17-28 0-10 21-30 9-7 34 6 7 4 9 27-4 7-26 18-8 1Z"/>
+    <circle cx="0" cy="0" r="11" fill="#fdb82b"/><circle cx="-3" cy="-4" r="5" fill="#ffe25a"/>
+  </g>
+</defs>
+<!-- The bank behind the cub -->
+<path fill="#428d46" d="M-8 125Q106 181 94 309T357 520H-8Z"/>
+<use href="#frond" transform="translate(91 337) rotate(-17) scale(1.23)"/>
+<use href="#blade" transform="translate(248 428) rotate(32) scale(1.2)"/>
+<use href="#blade" transform="translate(254 422) rotate(55) scale(.88)"/>
+<path fill="#146842" d="M-8 346Q191 318 323 450T465 530H-8Z"/>
+<!-- Shoulder and bib -->
+<path fill="#eb6e21" d="M1 456Q1 250 117 234C236 223 280 351 255 456"/>
+<path fill="#452a26" d="M6 342Q64 347 78 371 52 363 4 367Z"/>
+<path fill="#fff0cb" d="M90 302Q103 360 163 386L161 372 187 392Q235 349 218 293Z"/>
+<!-- Tilted head -->
+<g transform="translate(-4 20) rotate(-9 161 205)">
+  <use href="#ear"/>
+  <use href="#ear" transform="translate(324 2) scale(-1 1)"/>
+  <use href="#face" fill="url(#fur)"/>
+  <g clip-path="url(#mask)">
+    <path fill="#ffd560" d="M24 159Q90 42 210 82T310 180L293 34H27Z" opacity=".6"/>
+    <g fill="#422d29">
+      <path d="M157 61Q155 96 186 134 198 104 196 64Z"/>
+      <path d="M96 76Q109 100 146 111L130 66Z"/>
+      <path d="M228 66Q220 89 217 111 246 103 249 73Z"/>
+      <path d="M13 133Q60 157 74 187 40 182 0 161Z"/>
+      <path d="M11 193Q58 199 65 218 33 211-4 225Z"/>
+      <path d="M299 138Q273 154 264 183 295 172 314 161Z"/>
+      <path d="M314 190Q285 197 276 218 296 207 318 214Z"/>
+    </g>
+    <path fill="#fff1d0" d="M-6 245Q30 225 84 248L66 230Q119 237 135 257L216 271Q258 238 285 235L276 248Q309 225 332 236L341 342H-13Z"/>
+    <path fill="#f9d799" d="M2 272Q25 254 65 275L48 276Q96 312 191 317C270 320 315 269 325 250L322 338H0Z"/>
+    <path fill="#422d29" d="M-6 246Q44 231 59 249 21 251 1 268ZM319 232Q289 226 276 242 305 238 324 251Z"/>
+  </g>
+  <!-- Brows, eyes, blush -->
+  <path d="M82 164Q92 146 112 147M234 145Q250 143 257 157" stroke="#4f3029" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <use href="#eye" transform="translate(110 201)"/>
+  <use href="#eye" transform="translate(247 198) scale(.9 .97)"/>
+  <g fill="#fa6839">
+    <ellipse cx="84" cy="232" rx="20" ry="10"/><ellipse cx="263" cy="228" rx="16" ry="9"/>
+  </g>
+  <path d="M74 232l5-6m7 7 5-6m166 2 4-6m5 6 4-5" fill="none" stroke="#ffb06c" stroke-width="4" stroke-linecap="round"/>
+  <!-- Smile and muzzle -->
+  <path fill="#432829" d="M144 253C148 307 213 307 218 253Z"/>
+  <path fill="#f17466" d="M161 284Q174 264 203 280 186 301 161 284"/>
+  <path fill="#fff9df" d="M183 217C157 206 115 217 119 248 122 274 165 276 184 252 202 278 244 269 242 243 241 220 214 207 183 217"/>
+  <path d="M183 240V252Q169 273 145 262M183 252Q201 273 222 259" stroke="#472625" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <path fill="#422921" d="M154 224C155 210 210 208 209 224 207 235 192 246 183 246S153 233 154 224"/>
+  <path fill="#9d6351" d="M165 222Q169 216 183 218C190 225 169 230 165 222"/>
+  <g fill="#bb784e">
+    <circle cx="138" cy="239" r="3"/><circle cx="150" cy="245" r="3"/><circle cx="136" cy="251" r="2.5"/>
+    <circle cx="219" cy="237" r="3"/><circle cx="227" cy="246" r="3"/><circle cx="214" cy="248" r="2.5"/>
+  </g>
+  <path fill="none" stroke="#7f442e" stroke-width="3" stroke-linecap="round" d="M112 251Q75 234 30 239M111 262Q77 257 42 269M253 247Q284 231 317 229M257 258Q293 250 324 259"/>
+</g>
+<!-- Sunlit branch -->
+<path fill="#6a3925" d="M-9 341Q165 400 380 341L387 362Q205 430-12 404Z"/>
+<path fill="#9b5a30" d="M-9 341Q170 393 382 341L373 354Q173 411-9 363Z"/>
+<use href="#foot" transform="translate(96 364) rotate(7)"/>
+<use href="#foot" transform="translate(248 364) rotate(-6) scale(.92)"/>
+<!-- Near bank -->
+<path fill="#0c5544" d="M-8 378Q62 390 140 454 255 365 378 464L458 523H-8Z"/>
+<use href="#blade" transform="translate(142 532) rotate(-39) scale(1.44)"/>
+<use href="#blade" transform="translate(148 520) rotate(-8) scale(.59)"/>
+<use href="#frond" transform="translate(82 556) rotate(-49) scale(.86)"/>
+<use href="#frond" transform="translate(214 529) rotate(51) scale(.96)"/>
+<use href="#blade" transform="translate(289 536) rotate(66) scale(.94)"/>
+<use href="#blade" transform="translate(349 539) rotate(79) scale(.7)"/>
+<use href="#blade" transform="translate(145 554) rotate(14) scale(.67)"/>
+<use href="#bloom" transform="translate(98 469) rotate(-19) scale(.91)"/>
+<use href="#bloom" transform="translate(51 420) rotate(37) scale(.54)"/>
+<use href="#frond" transform="translate(79 581) rotate(65) scale(.65)"/>
+<use href="#frond" transform="translate(237 581) rotate(87) scale(.62)"/>
+<path d="M282 495Q310 469 326 426M299 474Q317 459 352 456" stroke="#095241" stroke-width="4" fill="none"/>
+<g fill="#ffad26"><circle cx="326" cy="426" r="10"/><circle cx="352" cy="456" r="8"/><circle cx="307" cy="444" r="6"/></g>
+</svg>

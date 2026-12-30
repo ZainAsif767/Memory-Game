@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 570">
+<defs>
+  <linearGradient id="body" x2="0" y2="1">
+    <stop stop-color="#214456"/><stop offset="1" stop-color="#132633"/>
+  </linearGradient>
+  <linearGradient id="wing" x1="1" x2="0" y2="1">
+    <stop stop-color="#28617d"/><stop offset="1" stop-color="#173449"/>
+  </linearGradient>
+  <linearGradient id="bill" x1="0" x2="1" y2=".6">
+    <stop stop-color="#f44940"/><stop offset=".45" stop-color="#ff9025"/><stop offset="1" stop-color="#ffd239"/>
+  </linearGradient>
+  <linearGradient id="chin" x2=".3" y2="1">
+    <stop stop-color="#fffbed"/><stop offset=".5" stop-color="#fff4c9"/><stop offset="1" stop-color="#ffb723"/>
+  </linearGradient>
+  <linearGradient id="jade" x2=".4" y2="1">
+    <stop stop-color="#27a26b"/><stop offset="1" stop-color="#065440"/>
+  </linearGradient>
+  <linearGradient id="palm" x2=".25" y2="1">
+    <stop stop-color="#89c747"/><stop offset="1" stop-color="#2e9952"/>
+  </linearGradient>
+  <path id="billShape" d="M7 99C1 60 14 17 64 9Q122-1 171 24 197 69 158 114 97 128 63 78Q24 80 7 99Z"/>
+  <clipPath id="billMask"><use href="#billShape"/></clipPath>
+  <g id="taro">
+    <path fill="url(#jade)" d="M0 0C-49 12-106-61-89-85L-48-67Q-103-117-82-165L-40-127Q-72-182-52-222C-45-242-20-247 0-276 10-238 63-237 62-174L38-140Q67-162 77-160 103-117 77-86L37-60 84-73Q84-17 0 0Z"/>
+    <path fill="#69c888" opacity=".33" d="M0-276C10-238 63-237 62-174L38-140Q67-162 77-160 103-117 77-86L37-60 84-73Q84-17 0 0Q-13-139 0-276"/>
+    <path fill="#055b44" d="M-2-248Q-23-115-4 2L3 1Q-14-116-2-248"/>
+    <g fill="#15624b">
+      <ellipse cx="-29" cy="-94" rx="7" ry="15" transform="rotate(-33 -29 -94)"/>
+      <ellipse cx="15" cy="-143" rx="6" ry="14" transform="rotate(22 15 -143)"/>
+    </g>
+  </g>
+  <g id="leaf">
+    <path fill="url(#palm)" d="M0 0C-94-62-2-144-9-202Q60-132 0 0Z"/>
+    <path fill="#c9e651" opacity=".5" d="M0 0Q17-113-9-202Q60-132 0 0Z"/>
+    <path fill="#297d42" d="M0-162Q18-84 3 3H-3Q11-76 0-162"/>
+  </g>
+  <g id="flower">
+    <path fill="#f36549" d="M0-13C4-69 48-39 24-10 65-17 49 28 23 14 49 52-4 58-6 23-36 55-61 11-23 5-65-20-31-55 0-13"/>
+    <path fill="#dd4031" d="M-22-21 1-9 19-27 12-6 33 4 11 6 17 28 0 11-23 24-11 3Z"/>
+    <circle r="11" fill="#ffa827"/><circle cx="2" cy="-3" r="6" fill="#ffe660"/>
+  </g>
+  <g id="feet">
+    <path d="M0-27Q3-6-8-2" stroke="#d76a1b" stroke-width="13" fill="none"/>
+    <path fill="#ffae2e" d="M-21 17C-32 13-26-13-12-8Q-5-16 2-9C18-14 17 8 11 14Q5 17 3 14-3 23-9 16-16 21-21 17Z"/>
+    <path fill="#d76a1b" d="M-12-6Q-17 1-14 18L-9 18Q-13 1-12-6M2-8Q-2 3-1 17L3 15Q1 4 2-8"/>
+  </g>
+</defs>
+<!-- Distant foliage and tail -->
+<use href="#leaf" transform="translate(442 363) rotate(29) scale(1.53)"/>
+<use href="#taro" transform="translate(456 443) rotate(41) scale(1.08)"/>
+<path fill="#277e4a" d="M504 357Q402 358 390 456L280 543 177 570H504Z"/>
+<path fill="#0e2636" d="M361 261Q478 357 477 434C472 459 443 429 441 421Q439 451 415 421L332 292Z"/>
+<path fill="#244660" d="M367 269Q451 349 456 410L399 343Z"/>
+<path fill="#f4553d" d="M356 290Q420 325 406 348L353 342Z"/>
+<!-- Perch -->
+<path fill="#794527" d="M510 297Q384 355 244 353L176 336Q155 327 153 343C152 353 182 366 212 372L175 388Q161 402 183 406Q243 382 293 390 417 404 511 365Z"/>
+<path fill="#ac6432" d="M510 297Q384 355 244 353L176 336Q155 327 153 343C174 356 225 369 255 367Q412 372 508 317Z"/>
+<path fill="#542e22" d="M262 374Q389 384 489 339 442 366 409 370L444 372Q414 379 380 377 335 387 262 374"/>
+<path fill="#ca8149" d="M159 335Q178 336 175 343C174 356 146 348 159 335"/>
+<path fill="#2f8d51" d="M196 344Q151 345 113 291 181 290 196 344M233 386Q193 414 217 455 247 426 233 386"/>
+<path fill="#8fc34e" d="M196 344Q151 345 113 291 152 298 196 344M233 386Q193 414 217 455Z"/>
+<path fill="#33783a" d="M204 346Q172 305 201 259 224 303 204 346"/>
+<use href="#feet" transform="translate(280 353) rotate(2)"/>
+<use href="#feet" transform="translate(337 347) rotate(-9)"/>
+<!-- Body, crown and bib -->
+<path fill="url(#body)" d="M242 110C239 42 319 17 366 56Q387 37 411 48 388 53 384 68 409 58 420 77 401 74 396 86C431 158 383 163 409 254C425 309 343 352 283 335 206 314 206 218 226 174Z"/>
+<path fill="#385c6a" d="M249 85Q281 19 359 55C313 40 267 69 249 85"/>
+<path fill="url(#chin)" d="M225 175C229 112 250 72 302 73 367 73 378 159 334 186 301 207 313 280 245 295Q210 250 225 175Z"/>
+<path fill="#ff951e" d="M221 222C231 276 278 250 297 230Q261 312 243 293 225 270 221 222"/>
+<path fill="#f65d38" d="M229 266Q269 289 295 251C275 297 272 301 245 300Z"/>
+<!-- Oversized bill -->
+<g transform="translate(91 81) rotate(2)">
+  <use href="#billShape" fill="url(#bill)"/>
+  <g clip-path="url(#billMask)">
+    <path fill="#ea5d2c" d="M50 76Q130 76 177 66L169 117 103 122Z"/>
+    <path fill="#ff9739" d="M69 80Q118 87 156 74L151 93Q96 109 69 80"/>
+    <path fill="#65bd6d" d="M137 4Q162 57 127 117L171 120 188 21Z"/>
+    <path fill="#129376" d="M153 4Q175 67 146 119L165 122 188 19Z"/>
+    <path fill="#fdd53f" d="M124 2Q157 51 122 120L102 122Q139 62 110 2Z"/>
+    <path fill="#222935" d="M-1 0Q62 45 44 103L-8 115ZM158 13Q186 69 149 121L182 120 200 41Z"/>
+    <path fill="#55606a" d="M13 67Q22 37 37 35 17 38 13 67"/>
+    <path fill="#fff397" d="M39 32Q67 7 125 20C142 31 104 24 86 26Q56 27 39 32"/>
+    <path fill="#844222" d="M27 90Q59 68 128 72L165 67Q110 84 73 80Z"/>
+  </g>
+</g>
+<!-- Curious eye and cheek -->
+<path fill="#182b36" d="M286 109Q294 82 321 96C328 100 325 107 317 105Q301 99 286 109"/>
+<circle cx="304" cy="138" r="29" fill="#68ceb7"/>
+<circle cx="302" cy="138" r="23" fill="#1f2129"/>
+<path fill="#745030" d="M283 147Q304 164 322 142 304 170 283 147"/>
+<circle cx="294" cy="129" r="7.6" fill="#fff"/>
+<circle cx="312" cy="142" r="3.4" fill="#fff"/>
+<ellipse cx="324" cy="173" rx="18" ry="9" fill="#ffa666" transform="rotate(-18 324 173)"/>
+<path d="M319 175l4-6m4 5 3-5" stroke="#ffd295" stroke-width="3.4" stroke-linecap="round"/>
+<!-- Wing -->
+<path fill="#142d3a" d="M297 236C336 169 392 182 412 232Q434 294 470 320C446 331 421 323 407 312 400 327 374 321 361 307Q307 304 297 236"/>
+<path fill="url(#wing)" d="M297 239C318 163 392 173 412 224Q435 282 466 312 418 312 392 274 403 296 410 304 374 302 359 275L370 296Q308 280 297 239"/>
+<path fill="#398091" d="M305 219Q327 169 380 196 345 189 305 219M324 230Q335 246 349 246 332 259 324 230M350 219Q360 233 373 236 353 242 350 219M359 246Q369 255 381 255 369 266 359 246"/>
+<!-- Jungle floor -->
+<path fill="#095843" d="M507 409Q392 394 278 520L110 576H510Z"/>
+<use href="#leaf" transform="translate(411 556) rotate(-55) scale(1.08)"/>
+<use href="#leaf" transform="translate(415 524) rotate(-30) scale(.82)"/>
+<use href="#taro" transform="translate(359 602) rotate(-58) scale(.98)"/>
+<use href="#taro" transform="translate(435 565) rotate(20) scale(.84)"/>
+<use href="#leaf" transform="translate(427 600) rotate(-53) scale(.82)"/>
+<use href="#flower" transform="translate(403 502) rotate(19)"/>
+<use href="#flower" transform="translate(450 458) rotate(76) scale(.53)"/>
+<use href="#leaf" transform="translate(189 611) rotate(-53) scale(.87)"/>
+<use href="#leaf" transform="translate(169 590) rotate(-73) scale(.66)"/>
+<use href="#taro" transform="translate(515 669) rotate(-33) scale(.72)"/>
+<use href="#taro" transform="translate(342 644) rotate(-77) scale(.68)"/>
+</svg>
